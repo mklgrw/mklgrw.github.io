@@ -32,8 +32,11 @@ header{padding:clamp(18px,3vh,32px) var(--pad);border-bottom:1px solid var(--lin
 .brand svg{color:var(--accent)}
 .contact{font-size:12px;letter-spacing:0.04em;color:#A3ADA8;text-decoration:none}
 .contact:hover{color:#fff}
-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,96px);padding:0 var(--pad);min-height:0}
-h1{margin:0;max-width:680px;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(36px,min(5.2vw,8.4vh),84px);line-height:1.02;letter-spacing:-0.015em}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,64px);padding:0 var(--pad);min-height:0}
+h1{margin:0;max-width:10em;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(36px,min(5.2vw,8.4vh),84px);line-height:1.02;letter-spacing:-0.015em}
+.cta{display:inline-block;margin-top:clamp(24px,4vh,40px);padding:14px 20px;border-radius:2px;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0.04em;text-decoration:none}
+.cta:hover{background:#fff}
+.cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .visual{display:flex;flex-direction:column;gap:14px;min-width:0;color:var(--accent)}
 .frame{padding:14px;border:1px solid var(--line);border-radius:2px;background:rgba(7,9,11,0.6)}
 .frame svg{display:block;width:100%;height:auto}
@@ -70,7 +73,10 @@ footer{flex-wrap:wrap;padding:clamp(14px,2.4vh,24px) var(--pad);border-top:1px s
   </header>
 
   <main>
-    <h1>The orchestration layer between the producers and consumers of compute.</h1>
+    <div>
+      <h1>The orchestration layer between the producers and consumers of compute.</h1>
+      <a class="cta" href="mailto:hello@layertwolab.com">Talk to us →</a>
+    </div>
 
     <section class="visual" aria-hidden="true">
       <div class="frame"><svg id="flow" viewBox="0 0 560 300"></svg></div>
