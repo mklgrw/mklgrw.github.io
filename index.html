@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07090B;--fg:#E8ECEA;--dim:#6F7975;--line:rgba(232,236,234,0.08);--accent:#F2C48D;--mono:'Geist Mono',ui-monospace,monospace;--pad:clamp(20px,4vw,56px)}
+:root{--bg:#07090B;--fg:#E8ECEA;--dim:#6F7975;--line:rgba(232,236,234,0.08);--accent:#F2C48D;--mono:'Geist Mono',ui-monospace,monospace;--pad:clamp(20px,4vw,56px);--ease-out:cubic-bezier(0.23,1,0.32,1)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
 .root{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--fg);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:64px 64px}
@@ -30,12 +30,15 @@ header,footer{display:flex;align-items:center;justify-content:space-between;gap:
 header{padding:clamp(18px,3vh,32px) var(--pad);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:0.32em;font-weight:500}
 .brand svg{color:var(--accent)}
-.contact{font-size:12px;letter-spacing:0.04em;color:#A3ADA8;text-decoration:none}
+.contact{font-size:12px;letter-spacing:0.04em;color:#A3ADA8;text-decoration:none;transition:color 300ms ease}
 .contact:hover{color:#fff}
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,64px);padding:0 var(--pad);min-height:0}
 h1{margin:0;max-width:10em;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(36px,min(5.2vw,8.4vh),84px);line-height:1.02;letter-spacing:-0.015em}
-.cta{display:inline-block;margin-top:clamp(24px,4vh,40px);padding:14px 20px;border-radius:2px;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0.04em;text-decoration:none}
+.cta{display:inline-block;margin-top:clamp(24px,4vh,40px);padding:14px 20px;border-radius:2px;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0.04em;text-decoration:none;transition:transform 320ms var(--ease-out),background-color 300ms ease}
 .cta:hover{background:#fff}
+.cta:active{transform:scale(0.95)}
+.arr{display:inline-block;transition:transform 400ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cta:hover .arr{transform:translateX(6px)}}
 .cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .visual{display:flex;flex-direction:column;gap:14px;min-width:0;color:var(--accent)}
 .frame{padding:14px;border:1px solid var(--line);border-radius:2px;background:rgba(7,9,11,0.6)}
@@ -50,12 +53,21 @@ h1{margin:0;max-width:10em;font-family:'Instrument Serif','Times New Roman',seri
 .legend span:last-child{text-align:right}
 footer{flex-wrap:wrap;padding:clamp(14px,2.4vh,24px) var(--pad);border-top:1px solid var(--line);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim)}
 @keyframes pulse{0%,100%{opacity:0.3}50%{opacity:1}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+@keyframes layerin{from{opacity:0;transform:scaleY(0.6)}}
+@keyframes fade{from{opacity:0}}
+/* backwards, not both: a held end state would block the :active scale */
+h1{animation:enter 1200ms var(--ease-out) backwards}
+.cta{animation:enter 1200ms var(--ease-out) 160ms backwards}
+.visual{animation:enter 1200ms var(--ease-out) 320ms backwards}
+.layer{transform-box:fill-box;transform-origin:center;animation:layerin 1000ms var(--ease-out) 800ms backwards}
+.packets{animation:fade 800ms ease-out 1400ms backwards}
 @media (max-width:880px){
   html,body{overflow:auto}
   .root{height:auto;min-height:100dvh}
   main{grid-template-columns:minmax(0,1fr);align-content:center;padding-top:48px;padding-bottom:48px}
 }
-@media (prefers-reduced-motion:reduce){.node.lit{animation:none}}
+@media (prefers-reduced-motion:reduce){.node.lit,.layer{animation:none}h1,.cta,.visual{animation:fade 200ms ease-out backwards}}
 </style>
 </head>
 <body>
@@ -75,7 +87,7 @@ footer{flex-wrap:wrap;padding:clamp(14px,2.4vh,24px) var(--pad);border-top:1px s
   <main>
     <div>
       <h1>The orchestration layer between the producers and consumers of compute.</h1>
-      <a class="cta" href="mailto:hello@layertwolab.com">Talk to us →</a>
+      <a class="cta" href="mailto:hello@layertwolab.com">Talk to us <span class="arr">→</span></a>
     </div>
 
     <section class="visual" aria-hidden="true">
@@ -104,6 +116,7 @@ footer{flex-wrap:wrap;padding:clamp(14px,2.4vh,24px) var(--pad);border-top:1px s
   var onLayer = function (y) { return H / 2 + (y - H / 2) * 0.45; };
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  var pk = el('g', { class: 'packets' });
   for (var i = 0; i < 16; i++) {
     var py = producers[i % producers.length], cy = consumers[(i * 7 + 3) % consumers.length];
     var a = onLayer(py), b = onLayer(cy);
@@ -113,8 +126,9 @@ footer{flex-wrap:wrap;padding:clamp(14px,2.4vh,24px) var(--pad);border-top:1px s
     if (still) continue;
     var dur = 5 + rnd() * 4;
     el('animateMotion', { path: d, dur: dur + 's', begin: -rnd() * dur + 's', repeatCount: 'indefinite' },
-      el('circle', { r: 2, class: 'packet' }));
+      el('circle', { r: 2, class: 'packet' }, pk));
   }
+  svg.appendChild(pk);
   el('line', { x1: MID, x2: MID, y1: 12, y2: H - 12, class: 'layer' });
   producers.forEach(function (y, i) {
     el('rect', { x: PX - 5, y: y - 5, width: 10, height: 10, class: 'node' + (i % 2 ? '' : ' lit'), style: 'animation-delay:-' + i * 0.8 + 's' });
